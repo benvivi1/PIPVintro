@@ -20,11 +20,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;600&display=swap">
 
-<!-- Perxona SDK：AI avatar 小工具 -->
-<script
-  type="module"
-  src="https://cdn.perxona.ai/asia/prod/latest/widget/entry/index.js"
-></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -181,6 +176,7 @@
   footer a{text-decoration:underline}
   .overflow-safe{overflow-wrap:anywhere}
 </style>
+<script type="module" src="https://cdn.perxona.ai/asia/prod/latest/widget/entry/index.js"></script>
 </head>
 
 <body>
@@ -360,6 +356,8 @@
   <p>內容改寫自 TCAN〈從陽台到屋頂：小光電如何打開台灣能源轉型的參與入口〉與〈各國 Plug-in PV 制度〉報告</p>
 </footer>
 
+<sv-agent agentProfileId="01KZTWFGHB7GDZ73BN7MKX84T2" presentationMode="embedded" apiKey="9ca12156-984a-4c23-9b8f-42e96a0116d7"></sv-agent>
+
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -380,13 +378,5 @@ if (!reduced && !nativeScroll) {
   document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in'));
 }
 </script>
-
-<!-- Perxona AI avatar 小工具 -->
-<sv-agent
-  agentProfileId="01KZTWFGHB7GDZ73BN7MKX84T2"
-  presentationMode="bubble"
-  apiKey="9ca12156-984a-4c23-9b8f-42e96a0116d7">
-</sv-agent>
-
 </body>
 </html>
