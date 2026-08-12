@@ -20,10 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;600&display=swap">
 
-<script
-  type="module"
-  src="https://cdn.perxona.ai/asia/prod/latest/widget/entry/index.js"
-></script>
+<!-- Perxona SDK：AI avatar 小工具 -->
+<script type="module" src="https://cdn.perxona.ai/asia/prod/latest/widget/entry/index.js"></script>
 
 <script type="application/ld+json">
 {
@@ -194,7 +192,6 @@
       <li><a href="#summary">是什麼</a></li>
       <li><a href="#details">跟屋頂型比較</a></li>
       <li><a href="#work">國際案例</a></li>
-      <li><a href="#ask-ai">問 AI 助理</a></li>
       <li><a href="#faq">常見問題</a></li>
     </ul>
     <a class="nav-cta" href="#cta">體驗模擬器</a>
@@ -291,22 +288,6 @@
     </div>
   </section>
 
-  <section id="ask-ai" data-reveal>
-    <div class="wrap">
-      <p class="section-index">問問看</p>
-      <h2>還有其他問題？直接問 AI 助理</h2>
-      <p style="font-size:16px;line-height:1.75;color:#3a3733;max-width:640px;margin-top:16px">如果下面的常見問題沒有涵蓋到你的疑問，可以直接在這裡輸入，AI 助理會根據這篇文章的內容回答你。</p>
-      <div style="margin-top:32px;border:1px solid var(--line);border-radius:2px;overflow:hidden">
-        <sv-agent
-          agentProfileId="01KZTWFGHB7GDZ73BN7MKX84T2"
-          presentationMode="embedded"
-          apiKey="1b2517af-a261-4335-b13f-0d83db57f6db"
-        >
-        </sv-agent>
-      </div>
-    </div>
-  </section>
-
   <section id="faq" data-reveal>
     <div class="wrap">
       <p class="section-index">04 / 常見問題</p>
@@ -397,5 +378,13 @@ if (!reduced && !nativeScroll) {
   document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in'));
 }
 </script>
+
+<!-- Perxona AI avatar 小工具 -->
+<sv-agent
+  agentProfileId="01KZTWFGHB7GDZ73BN7MKX84T2"
+  presentationMode="embedded"
+  apiKey="9ca12156-984a-4c23-9b8f-42e96a0116d7">
+</sv-agent>
+
 </body>
 </html>
