@@ -4,45 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>陽台小光電監測模擬器——體驗即插即用的太陽能發電</title>
-<meta name="description" content="操作看看陽台型 Plug-in PV 在不同天氣、不同時間的發電量變化，並試算依台灣電價能省下多少電費。">
-<link rel="canonical" href="https://example.org/plugin-pv/simulator">
+<title>陽台上的小電廠——認識 Plug-in PV</title>
+<meta name="description" content="即插隨用式光電（Plug-in PV）正在全球快速普及：一到兩片太陽能板、一台微型逆變器，插上插座就能發電。認識這股從德國、韓國到英國的能源轉型新趨勢，看看台灣的下一步。">
+<link rel="canonical" href="https://example.org/plugin-pv"><!-- 部署後更新 -->
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="陽台小光電監測模擬器">
-<meta property="og:description" content="操作看看陽台型 Plug-in PV 在不同天氣、不同時間的發電量變化，並試算依台灣電價能省下多少電費。">
-<meta property="og:url" content="https://example.org/plugin-pv/simulator">
+<meta property="og:type" content="article">
+<meta property="og:title" content="陽台上的小電廠——認識 Plug-in PV">
+<meta property="og:description" content="即插隨用式光電（Plug-in PV）正在全球快速普及：一到兩片太陽能板、一台微型逆變器，插上插座就能發電。認識這股從德國、韓國到英國的能源轉型新趨勢，看看台灣的下一步。">
+<meta property="og:url" content="https://example.org/plugin-pv">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23c1592c'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23f5f3ee'/%3E%3Cg stroke='%23f5f3ee' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='50' y1='8' x2='50' y2='20'/%3E%3Cline x1='50' y1='80' x2='50' y2='92'/%3E%3Cline x1='8' y1='50' x2='20' y2='50'/%3E%3Cline x1='80' y1='50' x2='92' y2='50'/%3E%3C/g%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
-
-<!-- Perxona SDK -->
-<script type="module" src="https://cdn.perxona.ai/asia/prod/latest/widget/entry/index.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;600&display=swap">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "陽台小光電監測模擬器",
-  "applicationCategory": "EducationalApplication",
-  "url": "https://example.org/plugin-pv/simulator",
-  "description": "操作看看陽台型 Plug-in PV 在不同天氣、不同時間的發電量變化，並試算依台灣電價能省下多少電費。"
+  "@type": "Organization",
+  "name": "台灣氣候行動網絡研究中心 TCAN",
+  "url": "https://example.org/plugin-pv",
+  "description": "即插隨用式光電（Plug-in PV）科普介紹頁，說明陽台太陽能的運作方式、國際案例與台灣現況。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "陽台裝了太陽能板，會不會漏電或不安全？",
+     "acceptedAnswer": {"@type": "Answer", "text": "各國開放陽台型光電時，多要求逆變器具備防孤島、漏電斷電等保護功能，並符合當地電氣安全標準，例如德國要求符合 DIN VDE V 0126-95 規範。台灣目前尚未建立專屬制度，若自行 DIY 需自行承擔電氣安全風險。"}},
+    {"@type": "Question", "name": "颱風來了，陽台上的太陽能板會不會被吹走？",
+     "acceptedAnswer": {"@type": "Answer", "text": "各國制度多針對固定支架與安裝方式訂有規範，例如奧地利禁止使用延長線或插座轉接頭、要求設備具備自動斷開功能。台灣在制度化過程中，也需要納入颱風等在地氣候條件的安全評估。"}},
+    {"@type": "Question", "name": "租房子，房東或管委會會不會反對安裝？",
+     "acceptedAnswer": {"@type": "Answer", "text": "這是目前推動陽台小光電的重要課題之一。德國已透過法律強化租戶與公寓所有權人的安裝權；台灣則仍需討論房東同意、退租拆卸、管委會申請等住宅治理規範。"}},
+    {"@type": "Question", "name": "裝一套大概能省多少電費？",
+     "acceptedAnswer": {"@type": "Answer", "text": "依歐洲光電協會（SolarPower Europe）統計，一套小光電約可滿足家戶年用電量的 5% 至 25%，平均回收期約 2 到 6 年；首爾市因提供高額補助，用戶回收期可降至 2.3 至 2.9 年。"}},
+    {"@type": "Question", "name": "台灣現在可以合法裝嗎？",
+     "acceptedAnswer": {"@type": "Answer", "text": "台灣目前尚未針對陽台型 Plug-in PV 建立專屬制度，僅有既有的《再生能源發展條例》規範 300 坪以上新建物須裝設屋頂型光電。陽台小光電的安全規範與登記制度，仍是台灣接下來需要討論的政策方向。"}}
+  ]
 }
 </script>
 
 <style>
   :root{
-    --ink:#181614; --paper:#f5f3ee; --panel:#ece7db; --muted:#6f6b64; --line:#c9c3b7;
-    --accent:#c1592c; --accent-deep:#8f3f1d; --accent-soft:#f3cdb3;
-    --sun:#e8a041; --sky-clear:#7fb3d9; --sky-cloud:#9a9a92; --sky-overcast:#6d6f6a;
-    --grid:#5b7a56;
+    --ink:#181614; --paper:#f5f3ee; --muted:#6f6b64; --line:#c9c3b7;
+    --accent:#c1592c; --accent-deep:#8f3f1d; --accent-tint:color-mix(in oklch, var(--accent) 12%, transparent);
     --serif:'Noto Serif TC', serif; --sans:'Noto Sans TC', system-ui, -apple-system, sans-serif;
-    --mono:'Space Mono','Noto Sans TC', monospace;
-    --max:1240px;
+    --max:1180px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -51,581 +62,321 @@
   a{color:inherit}
   h1,h2,h3{text-wrap:balance;font-family:var(--serif);margin:0}
   :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-  button,input{font-family:inherit}
 
   .skip{position:absolute;left:-9999px;padding:12px 20px;background:var(--ink);color:var(--paper);z-index:100}
   .skip:focus{left:12px;top:12px}
 
-  .wrap{width:min(100% - clamp(28px,6vw,96px), var(--max));margin-inline:auto}
+  .wrap{width:min(100% - clamp(32px,8vw,112px), var(--max));margin-inline:auto}
 
-  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in oklch, var(--paper) 92%, transparent);backdrop-filter:blur(6px);z-index:20}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-  .brand{font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-  .back-link{font-size:14px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;white-space:nowrap}
-  .back-link:hover{border-color:var(--accent)}
-
-  main{padding:48px 0 96px}
-  .eyebrow{font-weight:600;font-size:13px;letter-spacing:.12em;color:var(--accent-deep);text-transform:uppercase;margin-bottom:12px}
-  .page-title{font-size:clamp(30px,4.4vw,48px);font-weight:900;letter-spacing:-.01em;margin-bottom:12px}
-  .page-intro{max-width:640px;font-size:17px;color:#3a3733;margin-bottom:40px}
-
-  /* ---- dashboard shell ---- */
-  .dashboard{background:var(--ink);color:var(--paper);border-radius:4px;overflow:hidden}
-  .dash-top{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #3a372f}
-  .dash-cell{padding:28px 32px}
-  .dash-cell + .dash-cell{border-left:1px solid #3a372f}
-  .dash-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a39d8e;margin-bottom:10px}
-  .power-readout{display:flex;align-items:baseline;gap:8px}
-  .power-num{font-family:var(--mono);font-weight:700;font-size:clamp(40px,6vw,64px);color:var(--sun);line-height:1}
-  .power-unit{font-size:20px;color:#a39d8e}
-  .time-readout{font-family:var(--mono);font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1}
-  .weather-buttons{display:flex;gap:10px;margin-top:6px}
-  .weather-btn{flex:1;padding:14px 10px;background:#242019;border:1px solid #3a372f;color:var(--paper);border-radius:3px;cursor:pointer;font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
-  .weather-btn:hover{border-color:var(--accent)}
-  .weather-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-  .weather-btn .wicon{display:block;margin:0 auto 6px;width:22px;height:22px}
-
-  .chart-area{padding:28px 32px 8px}
-  .chart-svg{width:100%;height:auto;display:block}
-  .chart-caption{display:flex;justify-content:space-between;font-size:12px;color:#a39d8e;margin-top:8px;font-family:var(--mono)}
-
-  .controls-row{padding:8px 32px 32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-  .play-btn{background:var(--accent);color:#fff;border:none;padding:14px 26px;border-radius:3px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-  .play-btn:hover{background:var(--accent-deep)}
-  .play-btn svg{width:16px;height:16px}
-  .time-slider{flex:1;min-width:220px;accent-color:var(--accent);height:6px;cursor:pointer}
-  .slider-labels{display:flex;justify-content:space-between;font-size:12px;color:#a39d8e;width:100%;font-family:var(--mono)}
-
-  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #3a372f}
-  .stat{padding:26px 24px;border-left:1px solid #3a372f}
-  .stat:first-child{border-left:none}
-  .stat-num{font-family:var(--mono);font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--paper)}
-  .stat-label{font-size:13px;color:#a39d8e;margin-top:6px}
-  @media (max-width:900px){
-    .dash-top{grid-template-columns:1fr}
-    .dash-cell + .dash-cell{border-left:none;border-top:1px solid #3a372f}
-    .stats-grid{grid-template-columns:1fr 1fr}
-    .stat:nth-child(3){border-left:none}
-    .stat:nth-child(odd){border-left:none}
+  [data-reveal]{opacity:0;transform:translateY(14px)}
+  [data-reveal].is-in{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+  @supports (animation-timeline: view()){
+    [data-reveal]{opacity:1;transform:none;animation:reveal linear both;animation-timeline:view();animation-range:entry 8% cover 30%}
+    @keyframes reveal{from{opacity:0;transform:translateY(14px)}}
   }
-
-  /* ---- decision panel ---- */
-  #decision{margin-top:64px}
-  #decision h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin-bottom:8px}
-  #decision .section-sub{color:var(--muted);font-size:15px;max-width:600px;margin-bottom:32px}
-
-  .decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-  .input-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:28px}
-  .input-row{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
-  .input-row label{font-size:14px;font-weight:600}
-  .input-row input{font-family:var(--mono);font-size:18px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#fff;width:100%}
-  .input-row input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .input-hint{font-size:12px;color:var(--muted)}
-
-  .saving-result{margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
-  .saving-line{display:flex;justify-content:space-between;font-size:15px;padding:8px 0;color:#3a3733}
-  .saving-line strong{font-family:var(--mono)}
-  .saving-headline{font-size:20px;font-weight:800;margin-top:10px;padding-top:14px;border-top:1px dashed var(--line)}
-  .saving-headline .num{color:var(--accent-deep);font-family:var(--mono)}
-
-  .ref-cards{display:flex;flex-direction:column;gap:14px}
-  .ref-card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px 22px;display:flex;gap:20px;align-items:baseline}
-  .ref-num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent-deep);white-space:nowrap}
-  .ref-label{font-size:14px;color:#3a3733;line-height:1.5}
-  .disclaimer{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.6}
-  @media (max-width:860px){ .decision-grid{grid-template-columns:1fr} }
-
-  /* ---- appliance checklist ---- */
-  .appliance-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .appliance-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px;cursor:pointer;font-size:14px;transition:border-color .15s,background .15s}
-  .appliance-chip:has(input:checked){border-color:var(--accent);background:color-mix(in oklch, var(--accent) 8%, #fff)}
-  .appliance-chip input{accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
-  .appliance-chip span{display:flex;flex-direction:column;line-height:1.3}
-  .appliance-chip em{font-style:normal;font-size:12px;color:var(--muted);font-family:var(--mono)}
-  @media (max-width:480px){ .appliance-grid{grid-template-columns:1fr} }
-
-  /* ---- projection block ---- */
-  .projection-block{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
-  .projection-title{font-size:22px;font-weight:800;margin-bottom:8px}
-  .projection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 32px}
-  .proj-card{background:var(--ink);color:var(--paper);border-radius:4px;padding:22px 18px}
-  .proj-num{font-family:var(--mono);font-size:clamp(20px,2.4vw,26px);font-weight:700;color:var(--sun)}
-  .proj-label{font-size:13px;color:#a39d8e;margin-top:6px}
-  @media (max-width:760px){ .projection-grid{grid-template-columns:1fr 1fr} }
-
-  .payback-row{display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px 28px}
-  .payback-result{flex:1;min-width:200px}
-  .payback-label{font-size:13px;color:var(--muted);margin-bottom:6px}
-  .payback-num{font-family:var(--mono);font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--accent-deep)}
-
-  footer{padding:44px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);margin-top:64px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    [data-reveal]{opacity:1!important;transform:none!important}
   }
+
+  /* ---- decorative grain (aria-hidden) ---- */
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:1;mix-blend-mode:multiply}
+
+  /* ---- header ---- */
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in oklch, var(--paper) 92%, transparent);backdrop-filter:blur(6px);z-index:10}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+  .brand{font-weight:700;font-size:15px;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+  .links{display:flex;gap:26px;font-size:14px;list-style:none;margin:0;padding:0}
+  .links a{text-decoration:none;border-bottom:1px solid transparent}
+  .links a:hover{border-color:var(--accent)}
+  .nav-cta{background:var(--accent);color:#fff;padding:10px 18px;border-radius:2px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .nav-cta:hover{background:var(--accent-deep)}
+  @media (max-width:820px){ .links{display:none} }
+
+  /* ---- hero ---- */
+  #hero{padding:64px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end}
+  .hero-visual{min-height:520px;border-radius:2px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 22%, #ffd39b 0 10%, transparent 10.4%),
+      linear-gradient(155deg,#e7e2d6 0 40%, #4a4e40 40% 68%, #181614 68%);
+  }
+  .hero-visual::after{content:'';position:absolute;left:14%;right:14%;bottom:16%;height:38%;
+    background:repeating-linear-gradient(100deg, #2b2f26 0 34px, #3a4030 34px 36px);
+    clip-path:polygon(0 30%,100% 0,100% 100%,0% 100%);opacity:.9}
+  .eyebrow{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.12em;color:var(--accent-deep);text-transform:uppercase;margin-bottom:18px}
+  .hero-heading{font-size:clamp(40px,6vw,72px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+  .hero-heading em{font-style:normal;color:var(--accent-deep)}
+  .hero-intro{max-width:520px;font-size:19px;line-height:1.7;color:#3a3733;margin-top:22px}
+  .hero-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .hero-cta{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;font-size:15px;border-bottom:2px solid var(--accent);padding-bottom:2px}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} .hero-visual{min-height:320px;order:-1} }
+
+  section{padding:88px 0}
+  section h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.01em}
+  .section-index{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.14em;margin-bottom:14px}
+
+  /* ---- summary (floating labels) ---- */
+  #summary{border-top:1px solid var(--line)}
+  .summary-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;margin-top:36px;align-items:start}
+  .summary-body{font-size:17px;line-height:1.85;color:#3a3733}
+  .float-labels{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+  .float-labels span{display:block;font-size:14px;font-weight:600;padding:14px 0;border-bottom:1px solid var(--line)}
+  .float-labels span::before{content:'0'attr(data-n)' ';color:var(--accent-deep);font-weight:700}
+  @media (max-width:820px){ .summary-grid{grid-template-columns:1fr} .float-labels{grid-template-columns:1fr 1fr} }
+
+  /* ---- details: comparison ---- */
+  #details{background:var(--ink);color:var(--paper)}
+  #details .section-index{color:#e8a685}
+  #details h2{color:var(--paper)}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:44px;border-top:1px solid #3a372f}
+  .compare-col{padding:32px 28px}
+  .compare-col:first-child{border-right:1px solid #3a372f}
+  .compare-col h3{font-size:20px;font-weight:700;margin-bottom:18px;color:#e8a685}
+  .compare-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .compare-col li{font-size:15px;line-height:1.7;color:#d8d4c9;padding-left:20px;position:relative}
+  .compare-col li::before{content:'—';position:absolute;left:0;color:#8a8578}
+  @media (max-width:820px){ .compare{grid-template-columns:1fr} .compare-col:first-child{border-right:none;border-bottom:1px solid #3a372f} }
+
+  /* ---- work: international cases ---- */
+  .case-index{counter-reset:case}
+  .case-spread{display:grid;grid-template-columns:80px 1fr;gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+  .case-spread:first-of-type{border-top:1px solid var(--line)}
+  .case-num{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--accent-deep);padding-top:4px}
+  .case-spread h3{font-size:22px;font-weight:700;margin-bottom:10px}
+  .case-spread p{font-size:16px;color:#3a3733;max-width:640px;margin:0}
+  @media (max-width:640px){ .case-spread{grid-template-columns:1fr;gap:8px} }
+
+  /* ---- faq ---- */
+  #faq{border-top:1px solid var(--line)}
+  details.faq-item{border-bottom:1px solid var(--line);padding:22px 0}
+  details.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:18px;font-weight:600;font-family:var(--serif)}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:'+';font-size:24px;font-weight:400;color:var(--accent-deep);flex-shrink:0;transition:transform .25s}
+  details.faq-item[open] summary::after{transform:rotate(45deg)}
+  details.faq-item p{margin:16px 0 0;font-size:15px;line-height:1.75;color:#3a3733;max-width:680px}
+
+  /* ---- cta ---- */
+  #cta{background:var(--accent);color:#fff;text-align:center}
+  #cta h2{color:#fff;font-size:clamp(30px,5vw,50px)}
+  #cta p{font-size:18px;max-width:520px;margin:18px auto 0;color:#fbe6d9}
+  .cta-btn{display:inline-block;margin-top:32px;background:#fff;color:var(--accent-deep);padding:16px 34px;border-radius:2px;font-weight:700;font-size:16px;text-decoration:none}
+  .cta-btn:hover{background:#fbe6d9}
+  .cta-note{margin-top:14px;font-size:13px;color:#f3cdb3}
+
+  /* ---- resources ---- */
+  #resources{border-top:1px solid var(--line)}
+  .res-list{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-direction:column}
+  .res-list li{border-bottom:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .res-list a{text-decoration:none;font-weight:600;font-size:16px}
+  .res-list a:hover{color:var(--accent-deep)}
+  .res-list .res-org{font-size:13px;color:var(--muted);white-space:nowrap}
+
+  footer{padding:44px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{text-decoration:underline}
+  .overflow-safe{overflow-wrap:anywhere}
 </style>
+<script type="module" src="https://cdn.perxona.ai/asia/prod/latest/widget/entry/index.js"></script>
 </head>
 
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
+<svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 
 <header>
   <div class="wrap nav-inner">
-    <a class="brand" href="#main">陽台小光電監測模擬器</a>
-    <a class="back-link" href="陽台上的小電廠-認識PluginPV.html">← 回介紹頁</a>
+    <a class="brand" href="#hero">陽台上的小電廠 / PLUG-IN PV</a>
+    <ul class="links">
+      <li><a href="#summary">是什麼</a></li>
+      <li><a href="#details">跟屋頂型比較</a></li>
+      <li><a href="#work">國際案例</a></li>
+      <li><a href="#faq">常見問題</a></li>
+    </ul>
+    <a class="nav-cta" href="#cta">體驗模擬器</a>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap">
-    <p class="eyebrow">互動體驗</p>
-    <h1 class="page-title">打開你家的監測 App</h1>
-    <p class="page-intro">想像你剛在陽台裝好一套 800W 的 Plug-in PV。切換天氣、拖曳時間軸，看看發電量怎麼隨著太陽變化——這就是每個裝了小光電的住戶，打開手機 App 會看到的畫面。</p>
 
-    <section class="dashboard" aria-label="即時監測面板">
-      <div class="dash-top">
-        <div class="dash-cell">
-          <p class="dash-label">即時發電功率</p>
-          <div class="power-readout">
-            <span class="power-num" id="powerNum">0</span>
-            <span class="power-unit">W</span>
-          </div>
-        </div>
-        <div class="dash-cell">
-          <p class="dash-label">目前時間 ／ 天氣</p>
-          <div class="time-readout" id="timeNum">06:00</div>
-          <div class="weather-buttons" role="group" aria-label="選擇天氣情境">
-            <button class="weather-btn" data-weather="sunny" aria-pressed="true">
-              <svg class="wicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-              晴天
-            </button>
-            <button class="weather-btn" data-weather="cloudy" aria-pressed="false">
-              <svg class="wicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 2A4 4 0 0 0 6.5 19h11z"/></svg>
-              多雲
-            </button>
-            <button class="weather-btn" data-weather="overcast" aria-pressed="false">
-              <svg class="wicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 2A4 4 0 0 0 6.5 19h11z"/><path d="M8 22h.01M12 22h.01M16 22h.01"/></svg>
-              陰天
-            </button>
-          </div>
+  <section id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-visual" role="img" aria-label="陽台上裝設太陽能板與微型逆變器的示意插畫"></div>
+      <div>
+        <p class="eyebrow">能源轉型科普</p>
+        <h1 class="hero-heading">陽台上的<br><em>小電廠</em></h1>
+        <p class="hero-intro">一到兩片太陽能板、一台微型逆變器，插上插座就能發電——這是全球正在快速普及的 Plug-in PV，又稱陽台太陽能。</p>
+        <div class="hero-meta">
+          <span>德國累計已裝設約 120 萬套設備</span>
+          <a class="hero-cta" href="#summary">往下看它怎麼運作 ↓</a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="chart-area">
-        <svg class="chart-svg" id="chartSvg" viewBox="0 0 920 280" role="img" aria-label="一天發電曲線圖，橫軸為時間，縱軸為發電功率">
-          <!-- filled via JS -->
-        </svg>
-        <div class="chart-caption"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
-      </div>
-
-      <div class="controls-row">
-        <button class="play-btn" id="playBtn" aria-pressed="false">
-          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span id="playLabel">播放一天</span>
-        </button>
-        <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px">
-          <input type="range" class="time-slider" id="timeSlider" min="6" max="18" step="0.1" value="6" aria-label="拖曳調整時間">
-          <div class="slider-labels"><span>06:00</span><span>12:00</span><span>18:00</span></div>
+  <section id="summary" data-reveal>
+    <div class="wrap">
+      <p class="section-index">01 / 是什麼</p>
+      <h2>什麼是 Plug-in PV？</h2>
+      <div class="summary-grid">
+        <p class="summary-body">即插隨用式光電（Plug-in PV），也稱陽台太陽能（Balcony Solar）或微型太陽能（Mini Solar），是由一到兩片太陽能板、微型逆變器與固定支架組成的小型發電裝置，功率通常限制在 800 W 或 1200 W 以內。太陽能板產生的直流電，經微型逆變器轉換成交流電後，插上一般插座，就能直接供住宅內部電器優先使用，減少向電網購電的需求。</p>
+        <div class="float-labels">
+          <span data-n="1">功率上限 800W</span>
+          <span data-n="2">免動用屋頂</span>
+          <span data-n="3">插座直接接電</span>
+          <span data-n="4">租屋族可安裝</span>
+          <span data-n="5">自發自用省電費</span>
+          <span data-n="6">手機 App 可監測</span>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="stats-grid">
-        <div class="stat"><div class="stat-num" id="statGen">0.00</div><div class="stat-label">累積發電量（度）</div></div>
-        <div class="stat"><div class="stat-num" id="statSelf">0.00</div><div class="stat-label">自用（度）</div></div>
-        <div class="stat"><div class="stat-num" id="statExport">0.00</div><div class="stat-label">賣回電網（度）</div></div>
-        <div class="stat"><div class="stat-num" id="statRatio">0%</div><div class="stat-label">自用率</div></div>
-      </div>
-    </section>
-
-    <section id="decision">
-      <h2>划不划算？</h2>
-      <p class="section-sub">輸入你家的用電資料，看看到目前這個時間點，這套 Plug-in PV 幫你省了多少電費。</p>
-
-      <div class="decision-grid">
-        <div class="input-card">
-          <div class="input-row">
-            <label for="priceInput">台灣住宅電價（元／度）</label>
-            <input type="number" id="priceInput" placeholder="例如 3.78" step="0.1" min="0">
-            <span class="input-hint">2026 年 4–9 月台電公告平均電價約為每度 3.78 元（實際帳單採累進費率，非單一定價）</span>
-          </div>
-          <div class="input-row">
-            <span style="font-size:14px;font-weight:600">今天家庭用了哪些電器？（可複選）</span>
-            <div class="appliance-grid" role="group" aria-label="選擇今天使用的家電，會自動加總為今日用電量">
-              <label class="appliance-chip"><input type="checkbox" class="appliance-cb" data-kwh="1.5" data-name="冰箱（一直開著）"><span>冰箱<em>1.5 度</em></span></label>
-              <label class="appliance-chip"><input type="checkbox" class="appliance-cb" data-kwh="4.5" data-name="冷氣（開5小時）"><span>冷氣（5 時）<em>4.5 度</em></span></label>
-              <label class="appliance-chip"><input type="checkbox" class="appliance-cb" data-kwh="0.4" data-name="洗衣機（洗1次）"><span>洗衣機<em>0.4 度</em></span></label>
-              <label class="appliance-chip"><input type="checkbox" class="appliance-cb" data-kwh="0.6" data-name="電視（看4小時）"><span>電視（4 時）<em>0.6 度</em></span></label>
-              <label class="appliance-chip"><input type="checkbox" class="appliance-cb" data-kwh="1.9" data-name="電腦（用5小時）"><span>電腦（5 時）<em>1.9 度</em></span></label>
-              <label class="appliance-chip"><input type="checkbox" class="appliance-cb" data-kwh="0.8" data-name="電鍋（煮1次）"><span>電鍋<em>0.8 度</em></span></label>
-              <label class="appliance-chip"><input type="checkbox" class="appliance-cb" data-kwh="1.0" data-name="其他（照明、充電等）" checked><span>其他生活用電<em>1.0 度</em></span></label>
-            </div>
-            <span class="input-hint">數字取自經濟部能源局／地方政府能源網常見的家電耗電估算表，會依機種略有差異</span>
-          </div>
-          <div class="input-row">
-            <label for="consumptionInput">今天家庭用電量（度）</label>
-            <input type="number" id="consumptionInput" step="0.1" min="0">
-            <span class="input-hint">已依上方勾選的家電自動加總，也可以直接手動修改</span>
-          </div>
-
-          <div class="saving-result">
-            <div class="saving-line"><span>沒裝 Plug-in PV，電費約</span><strong id="costWithout">—</strong></div>
-            <div class="saving-line"><span>裝了之後，自購電費約</span><strong id="costWith">—</strong></div>
-            <div class="saving-headline">到目前為止，省下 <span class="num" id="savingHeadline">— 元</span></div>
-          </div>
+  <section id="details" data-reveal>
+    <div class="wrap">
+      <p class="section-index">02 / 差在哪</p>
+      <h2>陽台小光電 vs. 屋頂型光電</h2>
+      <div class="compare">
+        <div class="compare-col">
+          <h3>屋頂型光電</h3>
+          <ul>
+            <li>需要擁有屋頂產權，或取得屋頂使用同意</li>
+            <li>投資金額較大，需辦理正式併網手續</li>
+            <li>發電規模大，是台灣 8/1 上路新法的規範對象（300 坪以上新建物）</li>
+          </ul>
         </div>
-
-        <div class="ref-cards">
-          <div class="ref-card">
-            <div class="ref-num">5–25%</div>
-            <div class="ref-label">一套小光電約可滿足家戶年用電量的比例（歐洲光電協會 SolarPower Europe 統計）</div>
-          </div>
-          <div class="ref-card">
-            <div class="ref-num">2–6 年</div>
-            <div class="ref-label">平均回本年限（國際經驗參考）</div>
-          </div>
-          <div class="ref-card">
-            <div class="ref-num">2.3–2.9 年</div>
-            <div class="ref-label">首爾市因提供高額補助，用戶回本年限可再縮短</div>
-          </div>
+        <div class="compare-col">
+          <h3>陽台小光電（Plug-in PV）</h3>
+          <ul>
+            <li>不需要屋頂權，插座直接接用，租屋族也能參與</li>
+            <li>發電規模小，無法取代大型案場，但能降低參與門檻</li>
+            <li>廣泛部署時，能減緩電網在中午尖峰時刻的用電壓力</li>
+          </ul>
         </div>
       </div>
-      <p class="disclaimer">＊右側為國際經驗參考區間，非台灣實際報價。台灣目前尚未針對陽台型 Plug-in PV 建立專屬制度與正式成本資料，實際裝設費用、回本年限需視未來政策與市場報價而定。左側試算僅以你輸入的電價與用電量，估算「自用電力」省下的電費，不包含設備成本。</p>
+    </div>
+  </section>
 
-      <div class="projection-block">
-        <h3 class="projection-title">換算成長期效益</h3>
-        <p class="section-sub">以今天選擇的「<span id="weatherEcho">晴天</span>」模擬一整天的自用電力，推估拉長時間後大概能省多少錢——這是教學示意的簡化推估，不是精準預測，實際上全年會混合不同天氣。</p>
-
-        <div class="projection-grid">
-          <div class="proj-card"><div class="proj-num" id="proj1">—</div><div class="proj-label">1 年推估省下</div></div>
-          <div class="proj-card"><div class="proj-num" id="proj3">—</div><div class="proj-label">3 年推估省下</div></div>
-          <div class="proj-card"><div class="proj-num" id="proj5">—</div><div class="proj-label">5 年推估省下</div></div>
-          <div class="proj-card"><div class="proj-num" id="proj10">—</div><div class="proj-label">10 年推估省下</div></div>
-        </div>
-
-        <div class="payback-row">
-          <div class="input-row" style="max-width:320px">
-            <label for="costInput">小光電設備成本（元，選填）</label>
-            <input type="number" id="costInput" placeholder="例如 15000" step="500" min="0">
-            <span class="input-hint">若知道實際報價可以填入，試算屬於你自己的回本年限</span>
+  <section id="work" data-reveal>
+    <div class="wrap">
+      <p class="section-index">03 / 國際案例</p>
+      <h2>各國都在怎麼做？</h2>
+      <div class="case-index">
+        <article class="case-spread">
+          <span class="case-num">01</span>
+          <div>
+            <h3>德國｜全球最成熟的制度樣板</h3>
+            <p>2018 年立法上路，逆變器交流輸出上限為 800 VA，用戶須完成 MaStR 登記平台註冊，設備須符合 DIN VDE V 0126-95 安全規範。租戶與公寓所有權人的安裝權已受法律強化保障，全國累計裝設約 120 萬套設備。</p>
           </div>
-          <div class="payback-result">
-            <div class="payback-label">預估回本年限</div>
-            <div class="payback-num" id="paybackNum">請先填入設備成本</div>
+        </article>
+        <article class="case-spread">
+          <span class="case-num">02</span>
+          <div>
+            <h3>韓國首爾｜鄰居帶動的擴散效應</h3>
+            <p>首爾大學團隊追蹤了 795 個公寓社區、逾 70 萬戶，發現陽台小光電在社區內（設備方圓 500 公尺內）出現明顯的模仿效應：鄰居看到別人家陽台掛上面板，開始詢問安全性與申請方式，接著跟進安裝。</p>
           </div>
-        </div>
+        </article>
+        <article class="case-spread">
+          <span class="case-num">03</span>
+          <div>
+            <h3>英國｜因應能源危機加速合法化</h3>
+            <p>2026 年 3 月，英國政府宣布將盡快讓民眾從商店購買陽台型太陽能板，自行裝設於陽台、庭院或戶外空間發電，希望藉此降低家戶對進口能源的依賴與電費負擔。</p>
+          </div>
+        </article>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <section id="faq" data-reveal>
+    <div class="wrap">
+      <p class="section-index">04 / 常見問題</p>
+      <h2>高中生也會問的問題</h2>
+      <div style="margin-top:20px">
+        <details class="faq-item">
+          <summary>陽台裝了太陽能板，會不會漏電或不安全？</summary>
+          <p>各國開放陽台型光電時，多要求逆變器具備防孤島、漏電斷電等保護功能，並符合當地電氣安全標準，例如德國要求符合 DIN VDE V 0126-95 規範。台灣目前尚未建立專屬制度，若自行 DIY 需自行承擔電氣安全風險。</p>
+        </details>
+        <details class="faq-item">
+          <summary>颱風來了，陽台上的太陽能板會不會被吹走？</summary>
+          <p>各國制度多針對固定支架與安裝方式訂有規範，例如奧地利禁止使用延長線或插座轉接頭、要求設備具備自動斷開功能。台灣在制度化過程中，也需要納入颱風等在地氣候條件的安全評估。</p>
+        </details>
+        <details class="faq-item">
+          <summary>租房子，房東或管委會會不會反對安裝？</summary>
+          <p>這是目前推動陽台小光電的重要課題之一。德國已透過法律強化租戶與公寓所有權人的安裝權；台灣則仍需討論房東同意、退租拆卸、管委會申請等住宅治理規範。</p>
+        </details>
+        <details class="faq-item">
+          <summary>裝一套大概能省多少電費？</summary>
+          <p>依歐洲光電協會（SolarPower Europe）統計，一套小光電約可滿足家戶年用電量的 5% 至 25%，平均回收期約 2 到 6 年；首爾市因提供高額補助，用戶回收期可降至 2.3 至 2.9 年。</p>
+        </details>
+        <details class="faq-item">
+          <summary>台灣現在可以合法裝嗎？</summary>
+          <p>台灣目前尚未針對陽台型 Plug-in PV 建立專屬制度，僅有既有的《再生能源發展條例》規範 300 坪以上新建物須裝設屋頂型光電。陽台小光電的安全規範與登記制度，仍是台灣接下來需要討論的政策方向。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" data-reveal>
+    <div class="wrap">
+      <h2>想親自體驗看看嗎？</h2>
+      <p>打開互動監測模擬器，操作看看陽台型太陽能裝置在不同天氣、不同時間，發電量如何變化。</p>
+      <a class="cta-btn" href="陽台小光電監測模擬器.html" rel="noopener noreferrer">立即體驗模擬器 →</a>
+      
+    </div>
+  </section>
+
+  <section id="resources" data-reveal>
+    <div class="wrap">
+      <p class="section-index">延伸資源</p>
+      <h2>想看原始資料？</h2>
+      <ul class="res-list">
+        <li>
+          <a class="overflow-safe" href="https://www.gov.uk/government/news/government-to-make-plug-in-solar-available-within-months" target="_blank" rel="noopener noreferrer">英國政府：Plug-in solar 合法化公告</a>
+          <span class="res-org">UK Government, 2026</span>
+        </li>
+        <li>
+          <a class="overflow-safe" href="https://www.carbonbrief.org/analysis-how-plug-in-solar-can-save-uk-homes-1100-on-energy-bills/" target="_blank" rel="noopener noreferrer">Plug-in solar 如何為英國家戶省電費</a>
+          <span class="res-org">Carbon Brief, 2026</span>
+        </li>
+        <li>
+          <a class="overflow-safe" href="https://www.canarymedia.com/articles/solar/states-passing-balcony-solar-laws" target="_blank" rel="noopener noreferrer">美國各州陽台光電立法進度</a>
+          <span class="res-org">Canary Media, 2026</span>
+        </li>
+        <li>
+          <a class="overflow-safe" href="https://www.renewable-ei.org/activities/reports/20260601.php" target="_blank" rel="noopener noreferrer">日本推動陽台太陽能的政策路徑</a>
+          <span class="res-org">自然エネルギー財団, 2026</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 
 <footer class="wrap">
   <p>© <span id="year"></span> 台灣氣候行動網絡研究中心 TCAN</p>
-  <p>模擬數據為簡化教學模型，非實際氣象或發電量測值</p>
+  <p>內容改寫自 TCAN〈從陽台到屋頂：小光電如何打開台灣能源轉型的參與入口〉與〈各國 Plug-in PV 制度〉報告</p>
 </footer>
+
+<sv-agent agentProfileId="01KZTWFGHB7GDZ73BN7MKX84T2" presentationMode="embedded" apiKey="9ca12156-984a-4c23-9b8f-42e96a0116d7"></sv-agent>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ---------------- simulation model ---------------- */
-const SYSTEM_WP = 800;          // 系統額定容量 (Wp)，對齊介紹頁提到的德國逆變器規格
-const DERATE = 0.85;            // 逆變器/溫度等系統損耗係數
-const WEATHER = {
-  sunny:    { mult: 1.00, label: '晴天' },
-  cloudy:   { mult: 0.55, label: '多雲' },
-  overcast: { mult: 0.22, label: '陰天' }
-};
-let currentWeather = 'sunny';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nativeScroll = CSS.supports('animation-timeline: view()');
 
-// 日照強度曲線：06:00-18:00 的半正弦波，正中午最強
-function irradianceFactor(t) {
-  if (t <= 6 || t >= 18) return 0;
-  return Math.max(0, Math.sin(Math.PI * (t - 6) / 12));
+if (!reduced && !nativeScroll) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.transitionDelay = `${Math.min(i, 6) * 60}ms`;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in'));
 }
-
-function powerAt(t, weather) {
-  const w = WEATHER[weather].mult;
-  return SYSTEM_WP * irradianceFactor(t) * w * DERATE; // W
-}
-
-// 簡化家庭用電曲線（示意用，非實測數據）：早晨與傍晚各有一個高峰
-function loadShape(t) {
-  const morning = 1.0 * Math.exp(-Math.pow((t - 7.5) / 1.1, 2));
-  const midday  = 0.5 * Math.exp(-Math.pow((t - 12.5) / 1.6, 2));
-  const evening = 1.3 * Math.exp(-Math.pow((t - 17.6) / 1.0, 2));
-  return 0.25 + morning + midday + evening; // 相對權重，尚未正規化
-}
-
-// 依輸入的「今日用電量（度）」正規化 loadShape，使 6-18 點積分等於輸入值
-function buildLoadCurve(totalKwh) {
-  const steps = 240; // 每 3 分鐘一個點，6:00-18:00
-  const dt = 12 / steps;
-  let raw = [];
-  let sum = 0;
-  for (let i = 0; i <= steps; i++) {
-    const t = 6 + i * dt;
-    const v = loadShape(t);
-    raw.push(v);
-    if (i > 0) sum += (raw[i] + raw[i-1]) / 2 * dt; // 梯形積分（相對單位 * 小時）
-  }
-  const targetKwh = totalKwh && totalKwh > 0 ? totalKwh : 10; // 預設 10 度
-  const scale = sum > 0 ? (targetKwh * 1000) / sum : 0; // 轉換為 W，sum 單位是 "相對值*小時"
-  return raw.map(v => v * scale); // W，長度 steps+1
-}
-
-/* ---------------- state ---------------- */
-let loadCurveW = buildLoadCurve(1.0); // 初始值會在 init 階段依勾選家電重新計算
-let currentTime = 6;
-let playing = false;
-let playTimer = null;
-
-const powerNum = document.getElementById('powerNum');
-const timeNum = document.getElementById('timeNum');
-const timeSlider = document.getElementById('timeSlider');
-const playBtn = document.getElementById('playBtn');
-const playLabel = document.getElementById('playLabel');
-const playIcon = document.getElementById('playIcon');
-const statGen = document.getElementById('statGen');
-const statSelf = document.getElementById('statSelf');
-const statExport = document.getElementById('statExport');
-const statRatio = document.getElementById('statRatio');
-const chartSvg = document.getElementById('chartSvg');
-const priceInput = document.getElementById('priceInput');
-const consumptionInput = document.getElementById('consumptionInput');
-const costWithout = document.getElementById('costWithout');
-const costWith = document.getElementById('costWith');
-const savingHeadline = document.getElementById('savingHeadline');
-const applianceCbs = document.querySelectorAll('.appliance-cb');
-const weatherEcho = document.getElementById('weatherEcho');
-const costInput = document.getElementById('costInput');
-const paybackNum = document.getElementById('paybackNum');
-const projEls = { 1: document.getElementById('proj1'), 3: document.getElementById('proj3'), 5: document.getElementById('proj5'), 10: document.getElementById('proj10') };
-
-function formatTime(t) {
-  const h = Math.floor(t);
-  const m = Math.round((t - h) * 60);
-  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
-}
-
-/* ---------------- chart rendering ---------------- */
-const CHART_W = 920, CHART_H = 280;
-const PAD_L = 46, PAD_R = 10, PAD_T = 16, PAD_B = 8;
-const PLOT_W = CHART_W - PAD_L - PAD_R;
-const PLOT_H = CHART_H - PAD_T - PAD_B;
-
-function xForT(t) { return PAD_L + (t - 6) / 12 * PLOT_W; }
-function yForP(p, maxP) { return PAD_T + PLOT_H - (p / maxP) * PLOT_H; }
-
-function renderChart() {
-  const N = 96;
-  let pts = [];
-  let maxP = SYSTEM_WP * DERATE * 1.02;
-  for (let i = 0; i <= N; i++) {
-    const t = 6 + (i / N) * 12;
-    pts.push([t, powerAt(t, currentWeather)]);
-  }
-  const genPath = pts.map(([t,p], i) => (i===0?'M':'L') + xForT(t).toFixed(1) + ',' + yForP(p,maxP).toFixed(1)).join(' ');
-  const areaPath = genPath + ` L${xForT(18).toFixed(1)},${(PAD_T+PLOT_H).toFixed(1)} L${xForT(6).toFixed(1)},${(PAD_T+PLOT_H).toFixed(1)} Z`;
-
-  // load curve for reference (dashed)
-  let loadPts = [];
-  for (let i = 0; i <= N; i++) {
-    const t = 6 + (i/N) * 12;
-    const idx = Math.round((t - 6) / 12 * (loadCurveW.length - 1));
-    loadPts.push([t, loadCurveW[idx]]);
-  }
-  const loadPath = loadPts.map(([t,p], i) => (i===0?'M':'L') + xForT(t).toFixed(1) + ',' + yForP(p,maxP).toFixed(1)).join(' ');
-
-  const cx = xForT(currentTime);
-  const cp = powerAt(currentTime, currentWeather);
-  const cy = yForP(cp, maxP);
-
-  // gridlines
-  let grid = '';
-  [0,3,6,9,12].forEach(h => {
-    const t = 6 + h;
-    const x = xForT(t);
-    grid += `<line x1="${x}" y1="${PAD_T}" x2="${x}" y2="${PAD_T+PLOT_H}" stroke="#2c2a24" stroke-width="1"/>`;
-  });
-
-  chartSvg.innerHTML = `
-    <defs>
-      <linearGradient id="genFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#e8a041" stop-opacity="0.55"/>
-        <stop offset="100%" stop-color="#e8a041" stop-opacity="0.03"/>
-      </linearGradient>
-    </defs>
-    <rect x="0" y="0" width="${CHART_W}" height="${CHART_H}" fill="transparent"/>
-    ${grid}
-    <line x1="${PAD_L}" y1="${PAD_T+PLOT_H}" x2="${CHART_W-PAD_R}" y2="${PAD_T+PLOT_H}" stroke="#4a473d" stroke-width="1"/>
-    <path d="${loadPath}" fill="none" stroke="#7a8f74" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.8"/>
-    <path d="${areaPath}" fill="url(#genFill)" stroke="none"/>
-    <path d="${genPath}" fill="none" stroke="#e8a041" stroke-width="2.5"/>
-    <line x1="${cx.toFixed(1)}" y1="${PAD_T}" x2="${cx.toFixed(1)}" y2="${PAD_T+PLOT_H}" stroke="#f5f3ee" stroke-width="1" opacity="0.5"/>
-    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#f5f3ee" stroke="#e8a041" stroke-width="3"/>
-    <text x="${PAD_L}" y="${PAD_T-2}" fill="#a39d8e" font-size="11" font-family="var(--mono)">發電 ── ・ 用電┅┅</text>
-  `;
-}
-
-/* ---------------- numbers & stats ---------------- */
-function integrateUpTo(t, weather) {
-  // trapezoid integral of powerAt from 6 to t, returns kWh
-  const steps = 200;
-  const clampedT = Math.max(6, Math.min(18, t));
-  const dt = (clampedT - 6) / steps;
-  if (dt <= 0) return { gen: 0, self: 0, exp: 0 };
-  let gen = 0, self = 0;
-  let prevT = 6;
-  let prevP = powerAt(6, weather);
-  let prevLoad = loadCurveW[0];
-  for (let i = 1; i <= steps; i++) {
-    const tt = 6 + i * dt;
-    const p = powerAt(tt, weather);
-    const idx = Math.round((tt - 6) / 12 * (loadCurveW.length - 1));
-    const load = loadCurveW[Math.max(0, Math.min(loadCurveW.length-1, idx))];
-    gen += (p + prevP) / 2 * dt;
-    const selfPrev = Math.min(prevP, prevLoad);
-    const selfNow = Math.min(p, load);
-    self += (selfPrev + selfNow) / 2 * dt;
-    prevT = tt; prevP = p; prevLoad = load;
-  }
-  const genKwh = gen / 1000;
-  const selfKwh = self / 1000;
-  const expKwh = Math.max(0, genKwh - selfKwh);
-  return { gen: genKwh, self: selfKwh, exp: expKwh };
-}
-
-function updateAll() {
-  const p = powerAt(currentTime, currentWeather);
-  powerNum.textContent = Math.round(p);
-  timeNum.textContent = formatTime(currentTime);
-  timeSlider.value = currentTime;
-
-  const { gen, self, exp } = integrateUpTo(currentTime, currentWeather);
-  statGen.textContent = gen.toFixed(2);
-  statSelf.textContent = self.toFixed(2);
-  statExport.textContent = exp.toFixed(2);
-  statRatio.textContent = gen > 0 ? Math.round((self / gen) * 100) + '%' : '0%';
-
-  // decision panel
-  const price = parseFloat(priceInput.value);
-  const consumption = parseFloat(consumptionInput.value);
-  if (!isNaN(price) && price > 0) {
-    const totalConsumedSoFar = consumption > 0
-      ? consumption * ((currentTime - 6) / 12) // 簡化：依時間比例估算目前已用電量
-      : self; // 若未輸入用電量，退回用自用電量估算
-    const costNoPv = totalConsumedSoFar * price;
-    const gridBought = Math.max(0, totalConsumedSoFar - self);
-    const costWithPv = gridBought * price;
-    const saving = self * price;
-    costWithout.textContent = costNoPv.toFixed(1) + ' 元';
-    costWith.textContent = costWithPv.toFixed(1) + ' 元';
-    savingHeadline.textContent = saving.toFixed(1) + ' 元';
-  } else {
-    costWithout.textContent = '—';
-    costWith.textContent = '—';
-    savingHeadline.textContent = '— 元（請先輸入電價）';
-  }
-
-  renderChart();
-  updateProjection();
-}
-
-/* ---------------- long-term projection & payback ---------------- */
-function updateProjection() {
-  weatherEcho.textContent = WEATHER[currentWeather].label;
-  const price = parseFloat(priceInput.value);
-  const fullDay = integrateUpTo(18, currentWeather); // 全天（不受滑桿影響）
-  const validPrice = !isNaN(price) && price > 0;
-  const dailySaving = validPrice ? fullDay.self * price : null;
-
-  [1,3,5,10].forEach(years => {
-    projEls[years].textContent = dailySaving !== null ? Math.round(dailySaving * 365 * years).toLocaleString('zh-Hant-TW') + ' 元' : '—';
-  });
-
-  const cost = parseFloat(costInput.value);
-  if (dailySaving !== null && dailySaving > 0 && !isNaN(cost) && cost > 0) {
-    const annualSaving = dailySaving * 365;
-    const years = cost / annualSaving;
-    paybackNum.textContent = years.toFixed(1) + ' 年';
-  } else if (!validPrice) {
-    paybackNum.textContent = '請先在上方輸入電價';
-  } else if (isNaN(cost) || cost <= 0) {
-    paybackNum.textContent = '請先填入設備成本';
-  } else {
-    paybackNum.textContent = '—';
-  }
-}
-
-/* ---------------- interactions ---------------- */
-function recomputeConsumptionFromAppliances() {
-  let sum = 0;
-  applianceCbs.forEach(cb => { if (cb.checked) sum += parseFloat(cb.dataset.kwh); });
-  consumptionInput.value = sum.toFixed(1);
-  loadCurveW = buildLoadCurve(sum);
-  updateAll();
-}
-applianceCbs.forEach(cb => cb.addEventListener('change', recomputeConsumptionFromAppliances));
-costInput.addEventListener('input', updateProjection);
-document.querySelectorAll('.weather-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.weather-btn').forEach(b => b.setAttribute('aria-pressed','false'));
-    btn.setAttribute('aria-pressed','true');
-    currentWeather = btn.dataset.weather;
-    updateAll();
-  });
-});
-
-timeSlider.addEventListener('input', () => {
-  currentTime = parseFloat(timeSlider.value);
-  updateAll();
-});
-
-priceInput.addEventListener('input', updateAll);
-consumptionInput.addEventListener('input', () => {
-  const v = parseFloat(consumptionInput.value);
-  loadCurveW = buildLoadCurve(isNaN(v) ? 10 : v);
-  updateAll();
-});
-
-function stopPlaying() {
-  playing = false;
-  playBtn.setAttribute('aria-pressed','false');
-  playLabel.textContent = '播放一天';
-  playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-  if (playTimer) { clearInterval(playTimer); playTimer = null; }
-}
-
-function startPlaying() {
-  playing = true;
-  playBtn.setAttribute('aria-pressed','true');
-  playLabel.textContent = '暫停';
-  playIcon.innerHTML = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
-  if (currentTime >= 18) currentTime = 6;
-  playTimer = setInterval(() => {
-    currentTime += 0.15;
-    if (currentTime >= 18) {
-      currentTime = 18;
-      updateAll();
-      stopPlaying();
-      return;
-    }
-    updateAll();
-  }, 90);
-}
-
-playBtn.addEventListener('click', () => {
-  if (playing) stopPlaying(); else startPlaying();
-});
-
-/* ---------------- init ---------------- */
-recomputeConsumptionFromAppliances(); // 依預設勾選的家電，同步用電度數與畫面
 </script>
-
-<!-- Perxona AI avatar 小工具 -->
-<sv-agent
-  agentProfileId="01KZTWFGHB7GDZ73BN7MKX84T2"
-  presentationMode="embedded"
-  apiKey="9ca12156-984a-4c23-9b8f-42e96a0116d7"
-></sv-agent>
 </body>
 </html>
